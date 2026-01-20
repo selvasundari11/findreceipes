@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .recipe-detail {
+        background-color: #fdf2f2;
+        padding-bottom: 50px;
+    }
+    
+    /* Hero Banner */
+    .recipe-banner {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+    }
+    
+    .recipe-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .banner-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 40px 5%;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+    }
+    
+    .play-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255,255,255,0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+    
+    /* Typography */
+    .detail-content {
+        padding: 40px 5%;
+        max-width: 900px;
+    }
+    
+    .detail-content h3 {
+        color: #2d1b13;
+        font-size: 1.4rem;
+        margin: 30px 0 20px 0;
+    }
+    
+    /* Red Square Bullets */
+    .ingredient-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .ingredient-list li {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 15px;
+        color: #2d1b13;
+        font-weight: 500;
+    }
+    
+    .ingredient-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        background-color: #d32f2f; /* Dark Red Square */
+        border-radius: 2px;
+    }
+    
+    /* Instructions */
+    .step {
+        margin-bottom: 25px;
+    }
+    
+    .step h4 {
+        color: #2d1b13;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+    
+    .step p {
+        color: #b5836a;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+    
+    /* Meta Table */
+    .meta-table {
+        border-top: 1px solid #e0e0e0;
+    }
+    
+    .meta-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #e0e0e0;
+        color: #b5836a;
+        font-size: 0.9rem;
+    }
+    
+    .meta-row .val {
+        color: #2d1b13;
+        font-weight: bold;
+    }
+    
+    /* Action Buttons */
+    .action-footer {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+    
+    .save-btn {
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    
+    .share-btn {
+        background-color: #eee;
+        color: #333;
+        border: 1px solid #ccc;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    
+    /* Mobile Responsiveness */
+    @media (max-width: 600px) {
+        .recipe-banner { height: 250px; }
+        .action-footer { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="images/logo.png" alt="Logo"> 
+            <span>Recipe Finder</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="receipes.html">Recipes</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="ingredients.html">Ingredients Search</a></li>
+        </ul>
+      
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search recipes..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="profile-image">👤</div>
+            <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        
+    </nav>
+
+<section class="recipe-detail">
+    <div class="recipe-banner">
+        <img src="images/Depth 6, Frame 0.jpg" alt="Creamy Tomato Pasta">
+        <div class="banner-overlay">
+            <div class="play-icon">▶</div>
+            <h2>Creamy Tomato Pasta</h2>
+        </div>
+    </div>
+
+    <div class="detail-content">
+        <h3>Ingredients</h3>
+        <ul class="ingredient-list">
+            <li>1 lb pasta</li>
+            <li>1 tbsp olive oil</li>
+            <li>2 cloves garlic, minced</li>
+            <li>1 can (28 oz) crushed tomatoes</li>
+            <li>1 cup heavy cream</li>
+            <li>1/2 cup grated Parmesan cheese</li>
+            <li>Salt and pepper to taste</li>
+            <li>Fresh basil for garnish</li>
+        </ul>
+
+        <h3>Instructions</h3>
+        <div class="instruction-steps">
+            <div class="step">
+                <h4>Step 1</h4>
+                <p>Cook pasta according to package instructions. Drain and set aside.</p>
+            </div>
+            <div class="step">
+                <h4>Step 2</h4>
+                <p>Heat olive oil in a large skillet over medium heat. Add garlic and cook for 1 minute until fragrant.</p>
+            </div>
+            <div class="step">
+                <h4>Step 3</h4>
+                <p>Stir in crushed tomatoes, heavy cream, and Parmesan cheese. Season with salt and pepper.</p>
+            </div>
+            <div class="step">
+                <h4>Step 4</h4>
+                <p>Bring the sauce to a simmer and cook for 10 minutes, stirring occasionally, until slightly thickened.</p>
+            </div>
+            <div class="step">
+                <h4>Step 5</h4>
+                <p>Add the cooked pasta to the sauce and toss to coat evenly.</p>
+            </div>
+            <div class="step">
+                <h4>Step 6</h4>
+                <p>Garnish with fresh basil before serving.</p>
+            </div>
+        </div>
+
+        <h3>Recipe Details</h3>
+        <div class="meta-table">
+            <div class="meta-row">
+                <span>Cooking Time</span>
+                <span class="val">30 minutes</span>
+            </div>
+            <div class="meta-row">
+                <span>Difficulty</span>
+                <span class="val">Easy</span>
+            </div>
+            <div class="meta-row">
+                <span>Nutrition (per serving)</span>
+                <span class="val">Calories: 450, Fat: 20g, Protein: 15g</span>
+            </div>
+        </div>
+
+        <div class="action-footer">
+            <button class="save-btn"  onclick="window.location.href='save.html'">Save to Favorites</button>
+            <button class="share-btn">Share</button>
+        </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+    <div class="social-icons">
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+        <a href="#">👤</a>
+    </div>
+    <p class="copyright">@2024 Recipe Finder. All rights reserved.</p>
+</footer>
+
+
+<script>
+    document.querySelector('.profile-image').addEventListener('click', function() {
+        window.location.href = 'profile.html';
+    });
+    </script>
+    
+</body>
+</html>

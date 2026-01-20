@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    /* Container to center the profile on any screen */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f7ebe8; /* Soft background color from image */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+  }
+  
+  .profile-card {
+    text-align: center;
+    width: 100%;
+    max-width: 400px; /* Limits width on desktop */
+  }
+  
+  .avatar-wrapper {
+    margin-bottom: 20px;
+  }
+  
+  .avatar-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e5d1c5; /* Fallback color */
+  }
+  
+  .profile-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d2a2a;
+    margin-bottom: 4px;
+  }
+  
+  .recipe-count {
+    font-size: 0.9rem;
+    color: #a67c52;
+    margin-bottom: 30px;
+  }
+  
+  /* Button Base Styles */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .btn:active {
+    transform: scale(0.98);
+  }
+  
+  .btn-primary {
+    background-color: #fdfaf7;
+    color: #2d2a2a;
+  }
+  
+  .btn-secondary {
+    background-color: #fdfaf7;
+    color: #2d2a2a;
+    width: auto; /* Logout button is smaller in the image */
+    margin: 0 auto;
+    padding: 8px 30px;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 480px) {
+    .profile-name {
+      font-size: 1.25rem;
+    }
+    
+    .avatar-img {
+      width: 100px;
+      height: 100px;
+    }
+  }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="images/logo.png" alt="Logo"> 
+            <span>Recipe Finder</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="receipes.html">Recipes</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="ingredients.html">Ingredients Search</a></li>
+        </ul>
+      
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search recipes..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="profile-image">👤</div>
+            <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        
+    </nav>
+
+<div class="profile-container">
+    <div class="profile-card">
+      <div class="avatar-wrapper">
+        <img src="images/Depth 7, Frame 0 (30).jpg" alt="Sophia Clark" class="avatar-img">
+      </div>
+      
+      <h1 class="profile-name">Sophia Clark</h1>
+      <p class="recipe-count">52 saved recipes</p>
+      
+      <button class="btn btn-primary">Edit profile</button>
+      <button class="btn btn-secondary" onclick="window.location.href='index.html'">Logout</button>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+    <div class="social-icons">
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+        <a href="#">👤</a>
+    </div>
+    <p class="copyright">@2024 Recipe Finder. All rights reserved.</p>
+</footer>
+
+
+<script>
+    document.querySelector('.profile-image').addEventListener('click', function() {
+        window.location.href = 'profile.html';
+    });
+    </script>
+    
+</body>
+</html>

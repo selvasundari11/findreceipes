@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .favorites-section {
+        padding: 60px 5%;
+        background-color: #fdf2f2; /* Theme background */
+        min-height: 100vh;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        color: #2d1b13;
+        margin-bottom: 50px;
+        font-weight: bold;
+    }
+    
+    .favorites-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px; /* Spacing between rows */
+        max-width: 1000px;
+    }
+    
+    .favorite-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .fav-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .fav-thumb {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .fav-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .fav-details h3 {
+        font-size: 1.1rem;
+        color: #2d1b13;
+        margin-bottom: 4px;
+    }
+    
+    .fav-details p {
+        font-size: 0.9rem;
+        color: #b5836a; /* Muted theme color */
+    }
+    
+    /* Remove Button Styling */
+    .remove-btn {
+        background-color: #e9968a; /* Signature Salmon color */
+        color: #2d1b13;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    
+    .remove-btn:hover {
+        background-color: #d17e73;
+        transform: translateY(-2px);
+    }
+    
+    .remove-btn .icon {
+        font-size: 1rem;
+    }
+    
+    /* Responsive: Stack buttons on very small screens */
+    @media (max-width: 600px) {
+        .favorite-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .remove-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="images/logo.png" alt="Logo"> 
+            <span>Recipe Finder</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="receipes.html">Recipes</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="ingredients.html">Ingredients Search</a></li>
+        </ul>
+      
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search recipes..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="profile-image">👤</div>
+            <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        
+    </nav>
+
+<section class="favorites-section">
+    <h2 class="section-title">My Favorite Recipes</h2>
+
+    <div class="favorites-list">
+        <div class="favorite-item">
+            <div class="fav-info">
+                <div class="fav-thumb">
+                    <img src="images/Depth 6, Frame 1.jpg" alt="Classic Margherita Pizza">
+                </div>
+                <div class="fav-details">
+                    <h3>Classic Margherita Pizza</h3>
+                    <p>30 min · 4 servings</p>
+                </div>
+            </div>
+            <button class="remove-btn"  onclick="window.location.href='myfavourite.html'">
+                <span class="icon">🗑</span> Remove
+            </button>
+        </div>
+
+        <div class="favorite-item">
+            <div class="fav-info">
+                <div class="fav-thumb">
+                    <img src="images/Depth 6, Frame 0.jpg" alt="Creamy Tomato Pasta">
+                </div>
+                <div class="fav-details">
+                    <h3>Creamy Tomato Pasta</h3>
+                    <p>45 min · 6 servings</p>
+                </div>
+            </div>
+            <button class="remove-btn">
+                <span class="icon">🗑</span> Remove
+            </button>
+        </div>
+
+        <div class="favorite-item">
+            <div class="fav-info">
+                <div class="fav-thumb">
+                    <img src="images/Depth 7, Frame 0 (7).jpg" alt="Chicken Tikka Masala">
+                </div>
+                <div class="fav-details">
+                    <h3>Chicken Tikka Masala</h3>
+                    <p>1 hr 15 min · 8 servings</p>
+                </div>
+            </div>
+            <button class="remove-btn">
+                <span class="icon">🗑</span> Remove
+            </button>
+        </div>
+
+        <div class="favorite-item">
+            <div class="fav-info">
+                <div class="fav-thumb">
+                    <img src="images/Depth 7, Frame 0 (18).jpg" alt="Avocado Toast with Egg">
+                </div>
+                <div class="fav-details">
+                    <h3>Avocado Toast with Egg</h3>
+                    <p>20 min · 2 servings</p>
+                </div>
+            </div>
+            <button class="remove-btn">
+                <span class="icon">🗑</span> Remove
+            </button>
+        </div>
+
+        <div class="favorite-item">
+            <div class="fav-info">
+                <div class="fav-thumb">
+                    <img src="images/Depth 7, Frame 0 (4).jpg" alt="Beef Stroganoff">
+                </div>
+                <div class="fav-details">
+                    <h3>Beef Stroganoff</h3>
+                    <p>1 hr 30 min · 10 servings</p>
+                </div>
+            </div>
+            <button class="remove-btn">
+                <span class="icon">🗑</span> Remove
+            </button>
+        </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+    <div class="social-icons">
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+        <a href="#">👤</a>
+    </div>
+    <p class="copyright">@2024 Recipe Finder. All rights reserved.</p>
+</footer>
+
+
+<script>
+    document.querySelector('.profile-image').addEventListener('click', function() {
+        window.location.href = 'profile.html';
+    });
+    </script>
+    
+</body>
+</html>

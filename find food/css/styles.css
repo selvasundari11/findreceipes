@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdf2f2; /* Light pinkish background from image */
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: #d32f2f;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    display: none; /* Hidden on mobile */
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-links a.active {
+    color: #d32f2f;
+}
+
+.login-btn {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hero Banner */
+.hero-section {
+    padding: 20px 5%;
+}
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 120%;
+    height: 120%;
+    object-fit: cover; /* Ensures image covers area without stretching */
+    display: block;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Darkens image to make text readable */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-overlay h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero-search {
+    background: white;
+    padding: 5px;
+    border-radius: 30px;
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.hero-search input {
+    flex: 1;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    outline: none;
+}
+
+.hero-search button {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Responsiveness */
+@media (min-width: 768px) {
+    .nav-links {
+        display: flex;
+    }
+}
+
+
+/* Layout Wrapper */
+.content-wrapper {
+    padding: 20px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.recipe-section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: #2d1b13; /* Dark brown from image */
+    margin-bottom: 25px;
+}
+
+/* Grid System */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 column on mobile */
+    gap: 30px;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 600px) {
+    .recipe-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+}
+
+@media (min-width: 1024px) {
+    .recipe-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+    }
+}
+
+/* Card Styles */
+.recipe-card {
+    transition: transform 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px); /* Subtle hover effect */
+}
+
+.card-img-container {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Maintains the rectangular shape in image */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-card h3 {
+    font-size: 1.1rem;
+    color: #2d1b13;
+    margin-bottom: 4px;
+}
+
+.recipe-card p {
+    font-size: 0.9rem;
+    color: #b5836a; /* Muted orange/brown for description */
+}
+/* Features Section Styling */
+.features-section {
+    padding: 60px 5%;
+    background-color: #fdf2f2; /* Light background from image */
+}
+
+.section-heading {
+    font-size: 2rem;
+    color: #2d1b13;
+    margin-bottom: 30px;
+}
+
+.sub-heading {
+    font-size: 1.4rem;
+    color: #2d1b13;
+    margin-bottom: 15px;
+}
+
+.features-intro {
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+/* Feature Cards Layout */
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 280px; /* Forces wrapping on small screens */
+    max-width: 350px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.feature-card .icon {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.feature-card h4 {
+    font-size: 1.1rem;
+    color: #2d1b13;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: #b5836a; /* Muted orange/brown text */
+    line-height: 1.5;
+}
+
+/* Footer Styling */
+.site-footer {
+    background-color: #e9968a; /* Salmon color from image */
+    padding: 40px 5%;
+    text-align: center;
+    color: #2d1b13;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #2d1b13;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 1.2rem;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    padding: 8px 12px 8px 40px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    width: 280px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #BE5103;
+    box-shadow: 0 0 0 3px rgba(190, 81, 3, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    color: #888;
+    font-size: 1rem;
+}
+
+.profile-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #BE5103, #d17e73);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: 2px solid #f0f0f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(190, 81, 3, 0.3);
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #BE5103, #d17e73);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(190, 81, 3, 0.4);
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+    .nav-actions {
+        gap: 10px;
+    }
+    
+    .search-input {
+        width: 200px;
+    }
+}

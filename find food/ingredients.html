@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .ingredient-search-section {
+        padding: 60px 5%;
+        background-color: #fdf2f2; /* Same soft pink background used in previous sections */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        color: #2d1b13; /* Dark brown from screenshot heading */
+        margin-bottom: 40px;
+        font-weight: bold;
+    }
+
+    .search-container {
+        max-width: 400px; /* Aligned to the left as seen in the image */
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .search-label {
+        font-size: 1rem;
+        color: #2d1b13;
+        margin-bottom: 4px;
+    }
+
+    .ingredient-field {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-size: 0.95rem;
+        color: #b5836a; /* Muted orange/brown for placeholder text */
+        outline: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .find-recipes-btn {
+        width: fit-content;
+        background-color: #d32f2f; /* Deep red color from the screenshot button */
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: background 0.3s ease;
+        margin-top: 8px;
+    }
+
+    .find-recipes-btn:hover {
+        background-color: #b71c1c;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+        .search-container {
+            max-width: 100%;
+        }
+        
+        .ingredient-field {
+            font-size: 16px; /* Prevents auto-zoom on mobile browsers */
+        }
+    }
+    .results-section {
+        padding: 40px 5%;
+        background-color: #fdf2f2;
+    }
+    
+    .results-title {
+        font-size: 1.8rem;
+        color: #2d1b13;
+        margin-bottom: 30px;
+    }
+    
+    .results-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .result-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .result-text {
+        flex: 1;
+    }
+    
+    .result-text h3 {
+        font-size: 1.4rem;
+        color: #2d1b13;
+        margin-bottom: 10px;
+    }
+    
+    .result-text p {
+        color: #b5836a;
+        margin-bottom: 20px;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    /* Salmon styled button to match your screenshot */
+    .view-recipe-btn {
+        background-color: #e9968a;
+        color: #2d1b13;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .result-image {
+        flex: 1;
+        max-width: 500px;
+    }
+    
+    .result-image img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    
+    /* Responsive adjustment for mobile */
+    @media (max-width: 768px) {
+        .result-row {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+        }
+        .result-image {
+            max-width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="images/logo.png" alt="Logo"> 
+            <span>Recipe Finder</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="receipes.html">Recipes</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="ingredients.html">Ingredients Search</a></li>
+        </ul>
+      
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search recipes..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="profile-image">👤</div>
+            <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        
+    </nav>
+
+<section class="ingredient-search-section">
+    <h2 class="section-title">Search Recipes by Ingredients</h2>
+    
+    <div class="search-container">
+        <label for="ingredients-input" class="search-label">Enter ingredients you have</label>
+        <input 
+            type="text" 
+            id="ingredients-input" 
+            placeholder="tomato, onion, egg" 
+            class="ingredient-field"
+        >
+        <button class="find-recipes-btn">Find Recipes</button>
+    </div>
+
+</section>
+<section id="recipeResults" class="results-section" style="display: none;">
+    <h2 class="results-title">Recipe Results</h2>
+
+    <div class="results-container">
+        <div class="result-row">
+            <div class="result-text">
+                <h3>Classic Tomato and Basil Pasta</h3>
+                <p>A simple pasta dish with fresh tomatoes, basil, and garlic.</p>
+                <button class="view-recipe-btn"  onclick="window.location.href='viewsreceipes.html'">View Recipes</button>
+            </div>
+            <div class="result-image">
+                <img src="images/Depth 6, Frame 0.jpg" alt="Classic Tomato and Basil Pasta">
+            </div>
+        </div>
+
+        <div class="result-row">
+            <div class="result-text">
+                <h3>Onion and Egg Frittata</h3>
+                <p>A quick and easy frittata with caramelized onions and fluffy eggs.</p>
+                <button class="view-recipe-btn">View Recipes</button>
+            </div>
+            <div class="result-image">
+                <img src="images/Depth 6, Frame 1.jpg" alt="Onion and Egg Frittata">
+            </div>
+        </div>
+
+        <div class="result-row">
+            <div class="result-text">
+                <h3>Tomato, Onion, and Egg Salad</h3>
+                <p>A refreshing salad with ripe tomatoes, red onions, and hard-boiled eggs.</p>
+                <button class="view-recipe-btn">View Recipes</button>
+            </div>
+            <div class="result-image">
+                <img src="images/Depth 6, Frame 1 (1).jpg" alt="Tomato, Onion, and Egg Salad">
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+    <div class="social-icons">
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+        <a href="#">👤</a>
+    </div>
+    <p class="copyright">@2024 Recipe Finder. All rights reserved.</p>
+</footer>
+
+
+<script>
+    document.querySelector('.profile-image').addEventListener('click', function() {
+        window.location.href = 'profile.html';
+    });
+    
+        // Get references to the button and the results section
+        const findBtn = document.querySelector('.find-recipes-btn');
+        const resultsSection = document.getElementById('recipeResults');
+        
+        findBtn.addEventListener('click', function() {
+            // Show the section
+            resultsSection.style.display = 'block';
+            
+            // Smoothly scroll down to the results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        </script>
+    
+</body>
+</html>

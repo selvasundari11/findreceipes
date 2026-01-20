@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="images/logo.png" alt="Logo"> 
+            <span>Recipe Finder</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="receipes.html">Recipes</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="ingredients.html">Ingredients Search</a></li>
+        </ul>
+      
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search recipes..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="profile-image">👤</div>
+            <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-container">
+            <img src="images/Depth 5, Frame 4.jpg" alt="Delicious Food" class="hero-img">
+            <div class="hero-overlay">
+                <h1>Find Delicious Recipes in Minutes</h1>
+                <p>Search recipes by ingredients, cuisine, or meal type</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="Search recipes">
+                    <button onclick="window.location.href='receipes.html'">Search</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="content-wrapper">
+    
+        <section class="recipe-section">
+            <h2 class="section-title">Popular Recipes</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <div class="card-img-container" onclick="window.location.href='ingredients.html'">
+                        <img src="images/Depth 6, Frame 0.jpg" alt="Creamy Tomato Pasta">
+                    </div>
+                    <h3>Creamy Tomato Pasta</h3>
+                    <p>Quick and easy pasta recipe</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="card-img-container">
+                        <img src="images/Depth 6, Frame 1 (1).jpg" alt="Fresh Garden Salad">
+                    </div>
+                    <h3>Fresh Garden Salad</h3>
+                    <p>Healthy and refreshing salad</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="card-img-container">
+                        <img src="images/Depth 7, Frame 0 (1).jpg" alt="Hearty Vegetable Soup">
+                    </div>
+                    <h3>Hearty Vegetable Soup</h3>
+                    <p>Warm and comforting soup</p>
+                </div>
+            </div>
+        </section>
+    
+        <section class="recipe-section">
+            <h2 class="section-title">Trending Today</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <div class="card-img-container">
+                        <img src="images/Depth 7, Frame 0 (2).jpg" alt="Spicy Chicken Tacos">
+                    </div>
+                    <h3>Spicy Chicken Tacos</h3>
+                    <p>Delicious tacos with a kick</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="card-img-container">
+                        <img src="images/Depth 7, Frame 0 (2).jpg" alt="Grilled Salmon">
+                    </div>
+                    <h3>Grilled Salmon with Asparagus</h3>
+                    <p>Healthy and flavorful salmon</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="card-img-container">
+                        <img src="images/Depth 7, Frame 0 (12).jpg" alt="Vegan Chili">
+                    </div>
+                    <h3>Vegan Chili</h3>
+                    <p>Warm and hearty vegan chili</p>
+                </div>
+            </div>
+        </section>
+    
+    </main>
+    <section class="features-section">
+        <h2 class="section-heading">Why Choose Us</h2>
+        <h3 class="sub-heading">Our Features</h3>
+        <p class="features-intro">Discover why our recipe finder is the best choice for your culinary adventures.</p>
+    
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🔍</div>
+                <h4>Easy ingredient-based search</h4>
+                <p>Find recipes using the ingredients you have on hand.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">list</div>
+                <h4>Step-by-step instructions</h4>
+                <p>Follow clear, easy-to-understand instructions for perfect results.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔖</div>
+                <h4>Save & cook anytime</h4>
+                <p>Save your favorite recipes and access them whenever you're ready to cook.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="social-icons">
+            <a href="#">🐦</a>
+            <a href="#">📸</a>
+            <a href="#">👤</a>
+        </div>
+        <p class="copyright">@2024 Recipe Finder. All rights reserved.</p>
+    </footer>
+
+  
+    <script>
+        document.querySelector('.profile-image').addEventListener('click', function() {
+            window.location.href = 'profile.html';
+        });
+        </script>
+        
+</body>
+</html>
